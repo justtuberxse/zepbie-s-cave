@@ -106,4 +106,5 @@ box-shadow: 0 0 5px var(--accent2);
     margin: 20px auto;
     background: var(--accent3);
     font-size: small;
+    margin-bottom:40px;
 }
