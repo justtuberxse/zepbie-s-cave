@@ -25,10 +25,9 @@
 }
 
 /* ========== หน้าเต็มจอ ========== */
-#playground .page {
+#playground .container {
   position: relative;
   min-height: 100vh;
-  min-height: 100dvh;
   padding: var(--pgframe);
   background: var(--pgorange);
   overflow: hidden;
@@ -38,7 +37,6 @@
   position: relative;
   z-index: 1;
   min-height: calc(100vh - var(--pgframe) * 2);
-  min-height: calc(100dvh - var(--pgframe) * 2);
   background: var(--pgwhite);
   display: flex;
   flex-direction: column;
