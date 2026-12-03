@@ -1,0 +1,435 @@
+/* ========== โทนสี ========== */
+:root {
+  --pgfont-main:   "Fredoka", "Quicksand", system-ui, sans-serif;
+  --pgfont-script: "Playball", "Great Vibes", cursive;
+  --pgfont-hand:   "Caveat", "Patrick Hand", cursive;
+  --pgframe: clamp(14px, 3.4vw, 42px);
+  --pgu: min(1vw, 1.05vh);
+}
+
+@font-face {
+  font-family: 'lemon';
+  src: url('https://cdn.jsdelivr.net/gh/justtuberxse/zepbie-s-font/lemon-Regular.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+#playground {
+  background: var(--pgorange);
+  font-family: var(--pgfont-main);
+  overflow-x: hidden;
+  height: 100%;
+}
+
+/* ========== หน้าเต็มจอ ========== */
+.page {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: var(--pgframe);
+  background: var(--pgorange);
+  overflow: hidden;
+}
+
+ .panel {
+  position: relative;
+  z-index: 1;
+  min-height: calc(100vh - var(--pgframe) * 2);
+  min-height: calc(100dvh - var(--pgframe) * 2);
+  background: var(--pgwhite);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6vh 4vw;
+  text-align: center;
+}
+
+/* ========== หัวข้อ ========== */
+.title {
+  position: relative;
+  font-weight: 600;
+  font-size: clamp(3.4rem, min(17vw, 19vh), 12rem);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.line { display: flex; align-items: baseline; }
+
+.o {
+  font-family: var(--pgfont-script);
+  font-weight: 400;
+  font-size: 2.3em;
+  line-height: 0.6;
+  color: var(--pgred);
+  margin-right: -0.02em;
+  transform: translateY(0.12em);
+}
+
+.range { color: var(--pgorange); }
+
+.line-2 { padding-left: 0.18em; position: relative; }
+.beans { color: var(--pggreen); }
+
+.bang {
+  position: absolute;
+  right: -0.32em;
+  top: -0.95em;
+  color: var(--pgblue);
+  font-size: 1.1em;
+  font-weight: 500;
+  transform: rotate(14deg);
+}
+
+/* ========== ข้อความเล็ก ========== */
+.credit {
+  position: absolute;
+  top: 27%;
+  left: 57%;
+  text-align: left;
+  font-family: var(--pgfont-main);
+  font-weight: 600;
+  font-size: clamp(0.8rem, 2.1vw, 1.45rem);
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+  color: var(--pgred);
+}
+
+.note {
+  margin-top: clamp(1.6rem, 6vh, 4rem);
+  font-family: var(--pgfont-hand);
+  font-weight: 700;
+  font-size: clamp(1rem, 2.4vw, 1.7rem);
+  color: var(--pgred);
+}
+
+/* ========== ชิปสี ========== */
+.palette {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(0.8rem, 2.6vw, 2.2rem);
+  margin-top: clamp(0.8rem, 2.5vh, 1.6rem);
+}
+
+.chip {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(104px, 15vw, 160px);
+  height: clamp(66px, 9.5vw, 100px);
+  font-weight: 600;
+  font-size: clamp(0.85rem, 1.7vw, 1.2rem);
+  color: var(--pgwhite);
+  letter-spacing: 0.02em;
+}
+
+.chip--blue   { background: var(--pgblue); }
+.chip--red    { background: var(--pgred); }
+.chip--green  { background: var(--pggreen); }
+.chip--orange { background: var(--pgorange); }
+
+/* ชิปรูปหัวแมว */
+.cat {
+  border-radius: 38% 38% 44% 44% / 46% 46% 54% 54%;
+  margin-top: 0.4em;
+}
+.cat::before,
+.cat::after {
+  content: "";
+  position: absolute;
+  top: -22%;
+  width: 34%;
+  height: 40%;
+  background: inherit;
+  clip-path: polygon(0 100%, 50% 0, 100% 100%);
+}
+.cat::before { left: 4%;  transform: rotate(-8deg); }
+.cat::after  { right: 4%; transform: rotate(8deg); }
+
+/* ชิปรูปหัวใจ (แบบเรียบง่าย) */
+.heart {
+  border-radius: 48% 48% 42% 42% / 70% 70% 40% 40%;
+}
+
+/* ========== ของตกแต่ง (placeholder) ========== */
+.deco {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+}
+
+/* วงกลมแดงมุมซ้ายบน */
+.deco--circle {
+  top: calc(var(--pgu) * 1);
+  left: calc(var(--pgu) * 1);
+  width: calc(var(--pgu) * 20);
+  height: calc(var(--pgu) * 20);
+  border-radius: 50%;
+  background-color: var(--pgred);
+}
+
+/* ฟองคำพูดสีฟ้า */
+.deco--bubble {
+  top: calc(var(--pgu) * 3);
+  left: 66%;
+  width: calc(var(--pgu) * 6.5);
+  height: calc(var(--pgu) * 6.5);
+  border-radius: 50%;
+  background-color: var(--pgblue);
+}
+
+/* ซองจดหมายมุมขวาบน */
+.deco--envelope {
+  top: 0;
+  right: calc(var(--pgu) * 2.5);
+  width: calc(var(--pgu) * 25);
+  height: calc(var(--pgu) * 18);
+  border-radius: 0 0 1.4vmin 1.4vmin;
+  background-color: var(--pggreen);
+}
+
+/* แท่งสีฟ้าด้านซ้าย */
+.deco--bar-left {
+  top: 26%;
+  left: calc(var(--pgu) * 0.5);
+  width: calc(var(--pgu) * 6.5);
+  height: calc(var(--pgu) * 15);
+  border-radius: 6px;
+  background-color: var(--pgblue);
+  transform: rotate(8deg);
+}
+
+/* แท่งสีแดงด้านขวา */
+.deco--bar-right {
+  top: 58%;
+  right: calc(var(--pgu) * 1);
+  width: calc(var(--pgu) * 6.5);
+  height: calc(var(--pgu) * 15);
+  border-radius: 6px;
+  background-color: var(--pgred);
+  transform: rotate(6deg);
+}
+
+/* แสตมป์มุมซ้ายล่าง */
+.deco--stamp {
+  bottom: calc(var(--pgu) * -1);
+  left: calc(var(--pgu) * -1);
+  width: calc(var(--pgu) * 24);
+  height: calc(var(--pgu) * 24);
+  background-color: var(--pggreen);
+  transform: rotate(-8deg);
+}
+
+/* หัวแมวสีฟ้ามุมขวาล่าง */
+.deco--cat {
+  bottom: calc(var(--pgu) * -12);
+  right: calc(var(--pgu) * -4);
+  width: calc(var(--pgu) * 46);
+  height: calc(var(--pgu) * 28);
+  border-radius: 50% 50% 0 0;
+  background-color: var(--pgblue);
+}
+
+/* ========== ประกายดาว ========== */
+.spark {
+  position: absolute;
+  z-index: 2;
+  width: calc(var(--pgu) * 3.6);
+  height: calc(var(--pgu) * 3.6);
+  background: var(--pgred);
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+}
+.s1 { top: 12.5%; left: 43%; }
+.s2 { top: 36%;   right: 12%; width: calc(var(--pgu) * 2.8); height: calc(var(--pgu) * 2.8); }
+.s3 { top: 58%;   left: 14%;  width: calc(var(--pgu) * 2.8); height: calc(var(--pgu) * 2.8); }
+.s4 { bottom: 12%; left: 36%; width: calc(var(--pgu) * 4);   height: calc(var(--pgu) * 4); }
+.s5 { bottom: 16%; right: 20%; width: calc(var(--pgu) * 1.6); height: calc(var(--pgu) * 1.6); }
+
+/* ใช้ร่วมกับ style.css (ต้องโหลด style.css ก่อน) */
+
+.panel--qa {
+  justify-content: center;
+  /* เว้นที่ให้หัวแมวสีฟ้าด้านล่างไม่ทับการ์ด */
+  padding: 7vh 4vw 14vh;
+}
+
+.qa-list {
+  width: min(92%, 640px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.6rem, 6vh, 3.6rem);
+}
+
+/* ===== ตัวควบคุมตำแหน่งกล่องตอบกลับ (หน่วยเป็น % ของความกว้างลิสต์) ===== */
+.qa-item {
+  --indent: 22;   /* กล่องตอบกลับเยื้องจากซ้ายกี่ % */
+  --rw: 78;       /* กล่องตอบกลับกว้างกี่ % */
+  --line: #D9CFC6;
+  --gap: 16px;    /* ระยะห่างระหว่างกล่องถามกับกล่องตอบ */
+
+  position: relative;
+  outline: none;
+}
+
+/* ===== การ์ด ===== */
+.card {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.8rem, 2.4vw, 1.4rem);
+  padding: clamp(0.9rem, 2.6vw, 1.4rem) clamp(1rem, 3vw, 1.7rem);
+  background: var(--pgwhite);
+  border: 2.5px solid var(--line);
+  border-radius: 22px 26px 20px 24px / 24px 20px 26px 22px; /* ขอบมนไม่เท่ากันนิด ๆ ให้ดูวาดมือ */
+}
+
+.question {
+  position: relative;
+  z-index: 2;
+  cursor: pointer;
+  border-color: var(--pgorange);
+  box-shadow: 5px 5px 0 rgba(255, 164, 47, 0.28);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.qa-item:hover .question,
+.qa-item:focus-within .question,
+.qa-item:focus .question {
+  transform: translateY(-2px);
+  box-shadow: 7px 7px 0 rgba(255, 164, 47, 0.38);
+}
+
+/* ===== วงกลมรูปโปรไฟล์ ===== */
+.avatar {
+  flex: 0 0 auto;
+  width: clamp(48px, 10vw, 72px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--pgblue);
+  border: 2.5px solid var(--pgorange);
+  overflow: hidden;
+}
+.avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.avatar--reply { width: clamp(40px, 8vw, 56px); background: var(--pggreen); border-color: var(--pggreen); }
+
+/* ===== ข้อความ ===== */
+.body { min-width: 0; text-align: left; }
+
+.name {
+  font-family: var(--pgfont-main);
+  font-weight: 600;
+  font-size: clamp(1rem, 2.4vw, 1.3rem);
+  color: var(--pgred);
+  line-height: 1.1;
+  margin-bottom: 0.3em;
+}
+
+.text {
+  font-family: var(--pgfont-main);
+  font-weight: 400;
+  font-size: clamp(0.88rem, 2vw, 1.05rem);
+  line-height: 1.45;
+  color: #6F5F54;
+  overflow-wrap: anywhere;
+}
+
+/* ===== กล่องตอบกลับ (ซ่อนไว้ก่อน เด้งออกมาตอนชี้) ===== */
+.reply {
+  position: relative;
+  z-index: 1;
+  margin-top: var(--gap);
+  margin-left: calc(var(--indent) * 1%);
+  width: calc(var(--rw) * 1%);
+  padding-block: clamp(0.7rem, 2vw, 1.1rem);
+  border-color: var(--pggreen);
+  background: #FBFCF4;
+  box-shadow: 4px 4px 0 rgba(198, 207, 151, 0.55);
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(calc(var(--gap) * -2.2)) scale(0.86);
+  transform-origin: 14% 0;
+  /* หน่วงตอนซ่อนนิดหนึ่ง เผื่อเมาส์เลื่อนข้ามช่องว่างจากกล่องถามมากล่องตอบ */
+  transition:
+    opacity 0.2s ease 0.15s,
+    transform 0.2s ease 0.15s,
+    visibility 0s linear 0.35s;
+}
+
+/* เส้นเชื่อมรูปตัว L จากกล่องถามลงมากล่องตอบ */
+.reply::before {
+  content: "";
+  position: absolute;
+  right: 100%;
+  top: calc(var(--gap) * -1 - 2px);
+  width: calc((var(--indent) - 6) / var(--rw) * 100%);
+  height: calc(50% + var(--gap) + 2px);
+  border-left: 2.5px solid var(--pggreen);
+  border-bottom: 2.5px solid var(--pggreen);
+  border-bottom-left-radius: 12px;
+  transform-origin: top;
+  transform: scaleY(0);
+  transition: transform 0.2s ease 0.15s;
+}
+
+/* ===== ตอนเมาส์ชี้ / แตะ / กด Tab ===== */
+.qa-item:hover .reply,
+.qa-item:focus-within .reply,
+.qa-item:focus .reply {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.25s ease,
+    transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), /* เด้งเล็กน้อย */
+    visibility 0s;
+}
+
+.qa-item:hover .reply::before,
+.qa-item:focus-within .reply::before,
+.qa-item:focus .reply::before {
+  transform: scaleY(1);
+  transition: transform 0.3s ease 0.08s;
+}
+
+
+
+/* ========== มือถือแนวตั้ง ========== */
+@media (max-aspect-ratio: 4/5) {
+  :root { --u: 1vw; }
+
+  .credit {
+    position: static;
+    margin-bottom: 1rem;
+    text-align: center;
+  }
+  .title { align-items: center; }
+  .bang { right: -0.2em; }
+  .deco--circle   { width: 24vw; height: 24vw; }
+  .deco--envelope { width: 30vw; height: 22vw; }
+  .deco--cat      { width: 56vw; height: 34vw; }
+  .deco--stamp    { width: 28vw; height: 28vw; }
+}
+
+/* จอเตี้ยมาก (มือถือแนวนอน) */
+@media (max-height: 480px) {
+  .panel { padding: 3vh 4vw; }
+  .note  { margin-top: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reply, .reply::before, .question { transition: none !important; }
+  @media (max-width: 520px) {
+  .qa-item { --indent: 12; --rw: 88; --gap: 12px; }
+  .card { border-width: 2px; }
+}
+} 
