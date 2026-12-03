@@ -78,13 +78,13 @@
 #playground .beans { color: var(--pggreen); }
 
 #playground .bang {
-  position: absolute;
-  right: -0.32em;
-  top: -0.95em;
-  color: var(--pgblue);
-  font-size: 1.1em;
-  font-weight: 500;
-  transform: rotate(14deg);
+    position: absolute;
+    right: -0.32em;
+    top: 0.05em;
+    color: var(--pgblue);
+    font-size: 1.1em;
+    font-weight: 500;
+    transform: rotate(14deg);
 }
 
 /* ========== ข้อความเล็ก ========== */
