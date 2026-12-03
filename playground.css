@@ -1,6 +1,6 @@
 /* ========== โทนสี ========== */
 :root {
-  --pgfont-main:   "Fredoka", "Quicksand", system-ui, sans-serif;
+  --pgfont-main:   "Fredoka", "Quicksand","lemon", system-ui, sans-serif;
   --pgfont-script: "Playball", "Great Vibes", cursive;
   --pgfont-hand:   "Caveat", "Patrick Hand", cursive;
   --pgframe: clamp(14px, 3.4vw, 42px);
