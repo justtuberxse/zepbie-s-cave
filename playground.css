@@ -15,7 +15,6 @@
   font-display: swap;
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
 
 #playground {
   background: var(--pgorange);
@@ -28,7 +27,6 @@
 .page {
   position: relative;
   min-height: 100vh;
-  min-height: 100dvh;
   padding: var(--pgframe);
   background: var(--pgorange);
   overflow: hidden;
