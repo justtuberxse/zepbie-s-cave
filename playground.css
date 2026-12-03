@@ -55,6 +55,7 @@
   flex-direction: column;
   align-items: flex-start;
 }
+#playground h1 {    margin-block-end: 0.07em;}
 
 #playground .line { display: flex; align-items: baseline; }
 
