@@ -280,6 +280,7 @@
 }
 
 /* ===== การ์ด ===== */
+#playground .cbd { min-width: 0; text-align: justify; }
 #playground .card {
   display: flex;
   align-items: center;
@@ -327,6 +328,7 @@
   color: var(--pgred);
   line-height: 1.1;
   margin-bottom: 0.3em;
+  text
 }
 
 #playground .text {
