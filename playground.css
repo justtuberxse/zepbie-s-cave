@@ -160,7 +160,7 @@
 }
 
 /* ========== ของตกแต่ง (placeholder) ========== */
-.deco {
+#playground  .deco {
   position: absolute;
   z-index: 2;
   pointer-events: none;
@@ -170,7 +170,7 @@
 }
 
 /* วงกลมแดงมุมซ้ายบน */
-.deco--circle {
+#playground .deco--circle {
   top: calc(var(--pgu) * 1);
   left: calc(var(--pgu) * 1);
   width: calc(var(--pgu) * 20);
@@ -180,7 +180,7 @@
 }
 
 /* ฟองคำพูดสีฟ้า */
-.deco--bubble {
+#playground  .deco--bubble {
   top: calc(var(--pgu) * 3);
   left: 66%;
   width: calc(var(--pgu) * 6.5);
@@ -190,7 +190,7 @@
 }
 
 /* ซองจดหมายมุมขวาบน */
-.deco--envelope {
+#playground  .deco--envelope {
   top: 0;
   right: calc(var(--pgu) * 2.5);
   width: calc(var(--pgu) * 25);
@@ -200,7 +200,7 @@
 }
 
 /* แท่งสีฟ้าด้านซ้าย */
-.deco--bar-left {
+#playground  .deco--bar-left {
   top: 26%;
   left: calc(var(--pgu) * 0.5);
   width: calc(var(--pgu) * 6.5);
@@ -211,7 +211,7 @@
 }
 
 /* แท่งสีแดงด้านขวา */
-.deco--bar-right {
+#playground  .deco--bar-right {
   top: 58%;
   right: calc(var(--pgu) * 1);
   width: calc(var(--pgu) * 6.5);
@@ -222,7 +222,7 @@
 }
 
 /* แสตมป์มุมซ้ายล่าง */
-.deco--stamp {
+#playground  .deco--stamp {
   bottom: calc(var(--pgu) * -1);
   left: calc(var(--pgu) * -1);
   width: calc(var(--pgu) * 24);
@@ -232,7 +232,7 @@
 }
 
 /* หัวแมวสีฟ้ามุมขวาล่าง */
-.deco--cat {
+#playground .deco--cat {
   bottom: calc(var(--pgu) * -12);
   right: calc(var(--pgu) * -4);
   width: calc(var(--pgu) * 46);
