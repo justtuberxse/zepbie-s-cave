@@ -426,12 +426,14 @@
   height: auto;
 }
 
-/* ===== ส่วนล่าง ===== */
 .pg-post-info {
-  display: flex;
-  align-items: flex-start;
-  gap: clamp(0.8rem, 2.6vw, 1.5rem);
-  margin-top: clamp(14px, 3vw, 26px);
+    display: flex;
+    align-items: flex-start;
+    gap: clamp(0.8rem, 2.6vw, 1.5rem);
+    margin-top: clamp(14px, 3vw, 26px);
+    background: var(--pgwhite);
+    border: none;
+    box-shadow: none;
 }
 
 .pg-post-info .avatar {
