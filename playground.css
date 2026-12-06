@@ -33,6 +33,7 @@
 
 .pg *, .pg *::before, .pg *::after { box-sizing: border-box; margin: 0; padding: 0; }
 .pg ul { list-style: none; }
+.pg a {color:var(--pgblue)}
 
 /* ========== หน้าเต็มจอ ========== */
 .pg-page {
