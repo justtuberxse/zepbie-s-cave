@@ -187,9 +187,9 @@
 .pg-deco--stamp {
   bottom: calc(var(--pgu) * -1);
   left: calc(var(--pgu) * -1);
-  width: calc(var(--pgu) * 24);
-  height: calc(var(--pgu) * 24);
-  background-color: var(--pggreen);
+  width: calc(var(--pgu) * 32);
+  height: calc(var(--pgu) * 32);
+  background:url(https://cdn.imgchest.com/files/a81ca65cfd88.png) center/cover no-repeat;
   transform: rotate(-8deg);
 }
 
@@ -225,23 +225,9 @@
   padding: 7vh 4vw 14vh;
 }
 
-.pg-qa-list {
-  width: min(92%, 640px);
-  display: flex;
-  flex-direction: column;
-  gap: clamp(1.6rem, 6vh, 3.6rem);
-}
 
-/* ===== ตัวควบคุมตำแหน่งกล่องตอบกลับ (หน่วยเป็น % ของความกว้างลิสต์) ===== */
-.pg-qa-item {
-  --indent: 22;   /* กล่องตอบกลับเยื้องจากซ้ายกี่ % */
-  --rw: 78;       /* กล่องตอบกลับกว้างกี่ % */
-  --line: #D9CFC6;
-  --gap: 16px;    /* ระยะห่างระหว่างกล่องถามกับกล่องตอบ */
-
-  position: relative;
-  outline: none;
-}
+.pg-qa-list { width:calc(100 * var(--u)); display:flex; flex-direction:column; gap:calc(6 * var(--u)); }
+.pg-qa { --indent:22; --rw:77; --line:#D9CFC6; --gap:max(10px,calc(2.4 * var(--u))); position:relative; outline:none;     text-align: justify;}
 
 /* ===== การ์ด ===== */
 .pg-cbd { min-width: 0; text-align: justify; }
@@ -251,8 +237,9 @@
   gap: clamp(0.8rem, 2.4vw, 1.4rem);
   padding: clamp(0.9rem, 2.6vw, 1.4rem) clamp(1rem, 3vw, 1.7rem);
   background: var(--pgwhite);
-  border: 2.5px solid var(--line);
+  border: 2.5px solid var(--pgorange);
   border-radius: 22px 26px 20px 24px / 24px 20px 26px 22px; /* ขอบมนไม่เท่ากันนิด ๆ ให้ดูวาดมือ */
+  box-shadow: 5px 5px 0 rgba(255, 164, 47, 0.28);
 }
 
 .pg-question {
@@ -282,7 +269,7 @@
   overflow: hidden;
 }
 .pg-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.pg-avatar--reply { width: clamp(40px, 8vw, 56px); background: var(--pggreen); border-color: var(--pggreen); }
+.pg-avatar--reply { width: clamp(40px, 8vw, 56px); background: var(--pggreen); border: 3px solid var(--pggreen); }
 
 
 .pg-name {
@@ -305,66 +292,28 @@
   overflow-wrap: anywhere;
 }
  
-/* ===== กล่องตอบกลับ (ซ่อนไว้ก่อน เด้งออกมาตอนชี้) ===== */
-.pg-reply {
-  position: relative;
-  z-index: 1;
-  margin-top: var(--gap);
-  margin-left: calc(var(--indent) * 1%);
-  width: calc(var(--rw) * 1%);
-  padding-block: clamp(0.7rem, 2vw, 1.1rem);
-  border-color: var(--pggreen);
-  background: #FBFCF4;
-  box-shadow: 4px 4px 0 rgba(198, 207, 151, 0.55);
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(calc(var(--gap) * -2.2)) scale(0.86);
-  transform-origin: 14% 0;
-  /* หน่วงตอนซ่อนนิดหนึ่ง เผื่อเมาส์เลื่อนข้ามช่องว่างจากกล่องถามมากล่องตอบ */
-  transition:
-    opacity 0.2s ease 0.15s,
-    transform 0.2s ease 0.15s,
-    visibility 0s linear 0.35s;
-}
+.pg-drawer { display:grid; grid-template-rows:0fr; transition:grid-template-rows .5s cubic-bezier(.4,0,.2,1); }
+.pg-drawer-in { min-height:0; overflow:hidden; visibility:hidden; transition:visibility 0s linear .5s; }
 
-/* เส้นเชื่อมรูปตัว L จากกล่องถามลงมากล่องตอบ */
-.pg-reply::before {
-  content: "";
-  position: absolute;
-  right: 100%;
-  top: calc(var(--gap) * -1 - 2px);
-  width: calc((var(--indent) - 6) / var(--rw) * 100%);
-  height: calc(50% + var(--gap) + 2px);
-  border-left: 2.5px solid var(--pggreen);
-  border-bottom: 2.5px solid var(--pggreen);
-  border-bottom-left-radius: 12px;
-  transform-origin: top;
-  transform: scaleY(0);
-  transition: transform 0.2s ease 0.15s;
-}
+.pg-reply { position:relative; margin-top:var(--gap); margin-bottom:calc(1 * var(--u));
+  margin-left:calc(var(--indent) * 1%); margin-right:calc((100 - var(--indent) - var(--rw)) * 1%);
+  border-color:var(--pggreen); background:#FBFCF4; box-shadow:calc(.6 * var(--u)) calc(.6 * var(--u)) 0 rgba(198,207,151,.55);
+  opacity:0; transform:translateY(calc(var(--gap) * -1.5)) scale(.92); transform-origin:14% 0;
+  transition:opacity .2s ease, transform .3s ease; }
+.pg-reply::before { content:""; position:absolute; right:100%; top:calc(var(--gap) * -1);
+  width:calc((var(--indent) - 6) / var(--rw) * 100%); height:calc(50% + var(--gap));
+  border-left:max(3px,calc(.5 * var(--u))) solid var(--pggreen); border-bottom:max(3px,calc(.5 * var(--u))) solid var(--pggreen);
+  border-bottom-left-radius:12px; transform-origin:top; transform:scaleY(0); transition:transform .2s ease; }
 
-/* ===== ตอนเมาส์ชี้ / แตะ / กด Tab ===== */
-.pg-qa-item:hover .pg-reply,
-.pg-qa-item:focus-within .pg-reply,
-.pg-qa-item:focus .pg-reply {
-  opacity: 1;
-  visibility: visible;
-  transform: none;
-  transition:
-    opacity 0.25s ease,
-    transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), /* เด้งเล็กน้อย */
-    visibility 0s;
-}
-
-.pg-qa-item:hover .pg-reply::before,
-.pg-qa-item:focus-within .pg-reply::before,
-.pg-qa-item:focus .pg-reply::before {
-  transform: scaleY(1);
-  transition: transform 0.3s ease 0.08s;
-}
+.pg-qa:hover .pg-drawer, .pg-qa:focus-within .pg-drawer, .pg-qa:focus .pg-drawer { grid-template-rows:1fr; }
+.pg-qa:hover .pg-drawer-in, .pg-qa:focus-within .pg-drawer-in, .pg-qa:focus .pg-drawer-in { visibility:visible; transition-delay:0s; }
+.pg-qa:hover .pg-reply, .pg-qa:focus-within .pg-reply, .pg-qa:focus .pg-reply {
+  opacity:1; transform:none;
+  transition:opacity .3s ease .15s, transform .5s cubic-bezier(.34,1.56,.64,1) .15s; }
+.pg-qa:hover .pg-reply::before, .pg-qa:focus-within .pg-reply::before, .pg-qa:focus .pg-reply::before {
+  transform:scaleY(1); transition:transform .3s ease .3s; }
 
 
-/* โครงการ์ดโพสต์ — ใช้ร่วมกับ style.css */
 
 
 .pg-panel--post {
@@ -372,7 +321,6 @@
   padding: clamp(24px, 6vh, 64px) 4vw clamp(130px, 22vh, 220px);
 }
 
-/* ===== กรอบนอก (เส้นหนา) ===== */
 .pg-post {
   width: min(92%, 760px);
   background: var(--pgwhite);
@@ -382,7 +330,6 @@
   
 }
 
-/* ===== แถบบน ===== */
 .pg-post-bar {
     display: flex;
     align-items: center;
@@ -414,8 +361,6 @@
   color: var(--salmon-deep);
 }
 
-/* ===== กรอบรูป (เส้นบาง) =====
-   รูปกว้างเต็มกรอบ สูงตามสัดส่วนจริง ไม่ถูกครอป */
 .pg-post-pic {
   border-radius: 22px 26px 20px 24px / 24px 20px 26px 22px;
   line-height: 0;
@@ -506,7 +451,7 @@
 .pg-post-icon i {  font-size:1.5rem;}
 .pg-post-bar {padding: 5px 21px 5px 5px;}
 
-@container (max-width: 420px) { .pg-qa { --indent:12; --rw:88; } .pg-qa-list { width:calc(84 * var(--u)); } }
-@media (prefers-reduced-motion: reduce) { .pg-reply, .pg-reply::before, .pg-q { transition:none !important; } }
+@container (max-width: 420px) { .pg-qa { --indent:12; --rw:87; } .pg-qa-list { width:calc(84 * var(--u)); } }
+@media (prefers-reduced-motion: reduce) { .pg-drawer, .pg-drawer-in, .pg-reply, .pg-reply::before, .pg-q { transition:none !important;} }
 
 }
