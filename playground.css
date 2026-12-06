@@ -33,7 +33,6 @@
 
 .pg *, .pg *::before, .pg *::after { box-sizing: border-box; margin: 0; padding: 0; }
 .pg ul { list-style: none; }
-.pg a {color:var(--pgblue)}
 
 /* ========== หน้าเต็มจอ ========== */
 .pg-page {
@@ -154,12 +153,13 @@
 
 /* ซองจดหมายมุมขวาบน */
 .pg-deco--envelope {
-  top: 0;
-  right: calc(var(--pgu) * 2.5);
-  width: calc(var(--pgu) * 25);
-  height: calc(var(--pgu) * 18);
-  border-radius: 0 0 1.4vmin 1.4vmin;
-  background-color: var(--pggreen);
+    top: 0;
+    right: calc(var(--pgu) * -4.5);
+    width: calc(var(--pgu) * 35);
+    height: calc(var(--pgu) * 25);
+    border-radius: 0 0 1.4vmin 1.4vmin;
+    background: url(https://cdn.imgchest.com/files/b81ae61f7284.png) center / cover no-repeat;
+    rotate: 313deg;
 }
 
 /* แท่งสีฟ้าด้านซ้าย */
@@ -223,7 +223,7 @@
 .pg-panel--qa {
   justify-content: center;
   /* เว้นที่ให้หัวแมวสีฟ้าด้านล่างไม่ทับการ์ด */
-  padding: 7vh 4vw 24vh;
+  padding: 7vh 4vw 14vh;
 }
 
 
@@ -314,7 +314,11 @@
 .pg-qa:hover .pg-reply::before, .pg-qa:focus-within .pg-reply::before, .pg-qa:focus .pg-reply::before {
   transform:scaleY(1); transition:transform .3s ease .3s; }
 
+@container (max-width: 420px) { .pg-qa { --indent:12; --rw:87; } .pg-qa-list { width:calc(84 * var(--u)); } }
+@media (prefers-reduced-motion: reduce) { .pg-drawer, .pg-drawer-in, .pg-reply, .pg-reply::before, .pg-q { transition:none !important; } }
 
+
+/* โครงการ์ดโพสต์ — ใช้ร่วมกับ style.css */
 
 
 .pg-panel--post {
@@ -322,6 +326,7 @@
   padding: clamp(24px, 6vh, 64px) 4vw clamp(130px, 22vh, 220px);
 }
 
+/* ===== กรอบนอก (เส้นหนา) ===== */
 .pg-post {
   width: min(92%, 760px);
   background: var(--pgwhite);
@@ -331,6 +336,7 @@
   
 }
 
+/* ===== แถบบน ===== */
 .pg-post-bar {
     display: flex;
     align-items: center;
@@ -362,6 +368,8 @@
   color: var(--salmon-deep);
 }
 
+/* ===== กรอบรูป (เส้นบาง) =====
+   รูปกว้างเต็มกรอบ สูงตามสัดส่วนจริง ไม่ถูกครอป */
 .pg-post-pic {
   border-radius: 22px 26px 20px 24px / 24px 20px 26px 22px;
   line-height: 0;
@@ -451,8 +459,15 @@
 .pg-date { font-size: small; text-align: center; }
 .pg-post-icon i {  font-size:1.5rem;}
 .pg-post-bar {padding: 5px 21px 5px 5px;}
-
-@container (max-width: 420px) { .pg-qa { --indent:12; --rw:87; } .pg-qa-list { width:calc(84 * var(--u)); } }
-@media (prefers-reduced-motion: reduce) { .pg-drawer, .pg-drawer-in, .pg-reply, .pg-reply::before, .pg-q { transition:none !important;} }
+.pg-title{    font-size: clamp(3.4rem, min(10vw, 19vh), 12rem)}
+.pg-deco--envelope{width: calc(var(--pgu) * 25);height: calc(var(--pgu) * 18);right: calc(var(--pgu) * -4.5);}
+.pg-deco--stamp {width: calc(var(--pgu) * 20);height: calc(var(--pgu) * 20);}
+.pg-deco--cat {width: calc(var(--pgu) * 34);height: calc(var(--pgu) * 20);}
+.pg-spark pg-s1 , .pg-spark pg-s2 ,.pg-spark pg-s3 ,.pg-spark pg-s4 ,.pg-spark pg-s5 {scale: 0.5;}
+.pg-deco pg-deco--bar-left, .pg-deco pg-deco--bar-right {scale: 0.7;}
+.pg-deco pg-deco--bar-left{left: calc(var(--pgu) * 0.2);}
+.pg-deco pg-deco--bar-right{right: calc(var(--pgu) * -0.2);}
+@container (max-width: 420px) { .pg-qa { --indent:12; --rw:88; } .pg-qa-list { width:calc(84 * var(--u)); } }
+@media (prefers-reduced-motion: reduce) { .pg-reply, .pg-reply::before, .pg-q { transition:none !important; } }
 
 }
