@@ -364,9 +364,10 @@
   line-height: 0;
 }
 .pg-post-pic img {
-  display: block;
-  width: 100%;
-  height: auto;
+    display: block;
+    height: auto;
+    width: 70%;
+    margin: auto;
 }
 
 .pg-post-info {
