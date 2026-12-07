@@ -15,9 +15,9 @@
   --pgfont-hand:   "Caveat", "Patrick Hand", cursive;
   --pgframe: clamp(14px, 3.4vw, 42px);
   --pgu: min(1vw, 1.05vh);
-  --salmon:      #F4A596;  /* สีกรอบชมพูอมส้มตามสเก็ตช์ */
-  --salmon-deep: #EE7F6C;  /* สีไอคอน/วันที่/ชื่อ */
-  --ink:         #6F5F54;  /* สีข้อความเนื้อหา */
+  --salmon:      #F4A596;
+  --salmon-deep: #EE7F6C; 
+  --ink:         #6F5F54;  
   --pane-h: 760px;
   --u: min(1cqw, calc(var(--pane-h) / 95));
   font-family: var(--pgfont-main);
@@ -34,7 +34,6 @@
 .pg *, .pg *::before, .pg *::after { box-sizing: border-box; margin: 0; padding: 0; }
 .pg ul { list-style: none; }
 
-/* ========== หน้าเต็มจอ ========== */
 .pg-page {
   position: relative;
   min-height: 100vh;
@@ -57,8 +56,6 @@
 }
 
 
-
-/* ========== หัวข้อ ========== */
 .pg-title {
   position: relative;
   font-weight: 600;
@@ -98,7 +95,6 @@
     transform: rotate(14deg);
 }
 
-/* ========== ข้อความเล็ก ========== */
 .pg-smtx {
   position: absolute;
   top: 27%;
@@ -120,8 +116,6 @@
   color: var(--pgred);
 }
 
-
-/* ========== ของตกแต่ง (placeholder) ========== */
 .pg-deco {
   position: absolute;
   z-index: 2;
@@ -131,7 +125,7 @@
   background-position: center;
 }
 
-/* วงกลมแดงมุมซ้ายบน */
+
 .pg-deco--circle {
   top: calc(var(--pgu) * 1);
   left: calc(var(--pgu) * 1);
@@ -141,17 +135,16 @@
   background:url(https://cdn.imgchest.com/files/c718e9281795.png) center/cover no-repeat;
 }
 
-/* ฟองคำพูดสีฟ้า */
 .pg-deco--bubble {
   top: calc(var(--pgu) * 3);
   left: 66%;
   width: calc(var(--pgu) * 6.5);
   height: calc(var(--pgu) * 6.5);
   border-radius: 50%;
-  background-color: var(--pgblue);
+  background:url(https://cdn.imgchest.com/files/a004aab53b83.png) center/cover no-repeat;
 }
 
-/* ซองจดหมายมุมขวาบน */
+
 .pg-deco--envelope {
     top: 0;
     right: calc(var(--pgu) * -4.5);
@@ -162,14 +155,13 @@
     rotate: 313deg;
 }
 
-/* แท่งสีฟ้าด้านซ้าย */
 .pg-deco--bar-left {
   top: 26%;
   left: calc(var(--pgu) * 0.5);
   width: calc(var(--pgu) * 6.5);
   height: calc(var(--pgu) * 15);
   border-radius: 6px;
-  background-color: var(--pgblue);
+    background: url(https://cdn.imgchest.com/files/f520e93d6d5f.png) center / cover no-repeat;
   transform: rotate(8deg);
 }
 
@@ -177,14 +169,13 @@
 .pg-deco--bar-right {
   top: 58%;
   right: calc(var(--pgu) * 1);
-  width: calc(var(--pgu) * 6.5);
-  height: calc(var(--pgu) * 15);
+  width: calc(var(--pgu) * 10.5);
+  height: calc(var(--pgu) * 18);
   border-radius: 6px;
-  background-color: var(--pgred);
+  background: url(https://cdn.imgchest.com/files/30c4b866c61f.png) center/cover no-repeat;
   transform: rotate(6deg);
 }
 
-/* แสตมป์มุมซ้ายล่าง */
 .pg-deco--stamp {
   bottom: calc(var(--pgu) * -1);
   left: calc(var(--pgu) * -1);
@@ -194,17 +185,14 @@
   transform: rotate(-8deg);
 }
 
-/* หัวแมวสีฟ้ามุมขวาล่าง */
 .pg-deco--cat {
-  bottom: calc(var(--pgu) * -12);
-  right: calc(var(--pgu) * -4);
-  width: calc(var(--pgu) * 46);
-  height: calc(var(--pgu) * 28);
-  border-radius: 50% 50% 0 0;
-  background-color: var(--pgblue);
+    bottom: calc(var(--pgu) * -12);
+    right: calc(var(--pgu) * 4);
+    width: calc(var(--pgu) * 46);
+    height: calc(var(--pgu) * 40);
+    background: url(https://cdn.imgchest.com/files/8738dfa71fa6.png) center / cover no-repeat;
 }
 
-/* ========== ประกายดาว ========== */
 .pg-spark {
   position: absolute;
   z-index: 2;
@@ -462,7 +450,7 @@
 .pg-title{    font-size: clamp(3.4rem, min(10vw, 19vh), 12rem)}
 .pg-deco--envelope{width: calc(var(--pgu) * 25);height: calc(var(--pgu) * 18);right: calc(var(--pgu) * -4.5);}
 .pg-deco--stamp {width: calc(var(--pgu) * 15);height: calc(var(--pgu) * 15);}
-.pg-deco--cat {width: calc(var(--pgu) * 34);height: calc(var(--pgu) * 20);}
+.pg-deco--cat {width: calc(var(--pgu) * 34);height: calc(var(--pgu) * 33); right: calc(var(--pgu) * -6);scale: 0.85;}
 .pg-spark pg-s1 , .pg-spark pg-s2 ,.pg-spark pg-s3 ,.pg-spark pg-s4 ,.pg-spark pg-s5 {scale: 0.5;}
 .pg-deco pg-deco--bar-left, .pg-deco pg-deco--bar-right {scale: 0.7;}
 .pg-deco pg-deco--bar-left{left: calc(var(--pgu) * 0.2);}
