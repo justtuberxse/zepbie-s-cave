@@ -192,6 +192,7 @@
     height: calc(var(--pgu) * 40);
     background: url(https://cdn.imgchest.com/files/8738dfa71fa6.png) center / cover no-repeat;
 }
+.pg-panel  .pg-deco--cat{scale: 1.5;}
 
 .pg-spark {
   position: absolute;
@@ -454,7 +455,7 @@
 .pg-spark pg-s1 , .pg-spark pg-s2 ,.pg-spark pg-s3 ,.pg-spark pg-s4 ,.pg-spark pg-s5 {scale: 0.5;}
 .pg-deco pg-deco--bar-left, .pg-deco pg-deco--bar-right {scale: 0.7;}
 .pg-deco pg-deco--bar-left{left: calc(var(--pgu) * 0.2);}
-.pg-deco pg-deco--bar-right{right: calc(var(--pgu) * 0);width: calc(var(--pgu) * 6.5);height: calc(var(--pgu) * 15);
+.pg-deco pg-deco--bar-right{right: calc(var(--pgu) * 0);width: calc(var(--pgu) * 6.5);height: calc(var(--pgu) * 15);}
 @container (max-width: 420px) { .pg-qa { --indent:12; --rw:88; } .pg-qa-list { width:calc(84 * var(--u)); } }
 @media (prefers-reduced-motion: reduce) { .pg-reply, .pg-reply::before, .pg-q { transition:none !important; } }
 
