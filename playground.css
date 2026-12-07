@@ -455,9 +455,9 @@
 .pg-deco--stamp {width: calc(var(--pgu) * 15);height: calc(var(--pgu) * 15);}
 .pg-deco--cat {width: calc(var(--pgu) * 34);height: calc(var(--pgu) * 33); right: calc(var(--pgu) * -6);scale: 0.85;}
 .pg-spark .pg-s1 , .pg-spark .pg-s2 ,.pg-spark .pg-s3 ,.pg-spark .pg-s4 ,.pg-spark .pg-s5 {scale: 0.5;}
-.pg-deco .pg-deco--bar-left, .pg-deco .pg-deco--bar-right {scale: 0.7;}
-.pg-deco .pg-deco--bar-left{left: calc(var(--pgu) * 0.2);}
-.pg-deco .pg-deco--bar-right{right: calc(var(--pgu) * 0);width: calc(var(--pgu) * 6.5);height: calc(var(--pgu) * 15);}
+.pg-deco--bar-left, .pg-deco--bar-right {scale: 0.7;}
+.pg-deco--bar-left{left: calc(var(--pgu) * 0.2);}
+.pg-deco--bar-right{right: calc(var(--pgu) * 0);width: calc(var(--pgu) * 6.5);height: calc(var(--pgu) * 15);}
 @container (max-width: 420px) { .pg-qa { --indent:12; --rw:88; } .pg-qa-list { width:calc(84 * var(--u)); } }
 @media (prefers-reduced-motion: reduce) { .pg-reply, .pg-reply::before, .pg-q { transition:none !important; } }
 
